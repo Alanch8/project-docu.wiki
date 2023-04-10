@@ -133,3 +133,13 @@ Here’s how we translated ‘Welcome’ text using a translate pipe.
 5. ADDING A FEATURE TO SWITCH BETWEEN LANGUAGES Back in step four, we defined switchLanguage() function in our app.component.ts file. We will make use of that function in our app.component.html to switch between languages.
 
 `
+<span class="form">
+  <select class="form-control" #selectedLang (change)="switchLanguage(selectedLang.value)">
+    <option *ngFor="let language of translate.getLangs()"
+     [value]="language"
+     [selected]="language === translate.currentLang">
+     {{ language }}
+    </option>
+  </select>
+</span>
+`
