@@ -10,7 +10,8 @@ We will also install ngx-translate/http-loader service for fetching translations
 
 3. CREATING TRANSLATION FILES Now we will create required translation files. For this blog, we are only going to provide support for English & Spanish language. For this purpose, create the i18n folder in the assets folder and create two language files, 1 for English and 1 for Spanish files.
 
-```{
+```json
+{
     "title":"FC Barcelona - First Team",
     "subtitle":"FC Barcelona First Team",
     "goalkeepers":"Goalkeepers",
@@ -24,9 +25,10 @@ We will also install ngx-translate/http-loader service for fetching translations
     "season":"2022/2023 Season",
     "goals":"Barça Goals",
     "assists":"Barça Assists"
-}```
+}
+```
 
-`
+```json
 {
     "title":"FC Barcelona - Primer Equipo",
     "subtitle":"FC Barcelona Primer Equipo",
@@ -41,14 +43,16 @@ We will also install ngx-translate/http-loader service for fetching translations
     "season":"Temporada 2022/2023",
     "goals":"Goles",
     "assists":"Asistencias"
-}`
+}
+```
 
 We can add all the keywords which we want to translate in our application. We will add the same keywords in the en.json file.
 
 4. MAKING REQUIRED CHANGES IN OTHER FILES Now we will go and make the required changes in the following files.
 i) app.module.ts
 
-`import { NgModule } from '@angular/core';
+```typescript
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -92,16 +96,17 @@ export class AppModule { }
 
 export function httpTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-}`
+}
+```
 
 ii) app.component.ts
 
 We will inject the TranslateService in the constructor. We are also stating the languages we want to use in our application and setting default application language. We will also use this service
 
-`
+```typescript
 import { TranslateService } from "@ngx-translate/core";
-`
-`
+```
+```typescript	
 export class PlayersContainerComponent {
 
   goalkeepers = players.slice(0,2);
@@ -121,18 +126,18 @@ export class PlayersContainerComponent {
     this.translate.use(lang);
   }
 }
-` 
+```
 iii) app.component.html In the html file, we will make changes to all the text where we’d want to translate it. We’d do it using a translate pipe.
 
-`
+```html
 <span> {{ 'Welcome' | translate }} </span>
-`
+```
 
 Here’s how we translated ‘Welcome’ text using a translate pipe.
 
 5. ADDING A FEATURE TO SWITCH BETWEEN LANGUAGES Back in step four, we defined switchLanguage() function in our app.component.ts file. We will make use of that function in our app.component.html to switch between languages.
 
-`
+```html
 <span class="form">
   <select class="form-control" #selectedLang (change)="switchLanguage(selectedLang.value)">
     <option *ngFor="let language of translate.getLangs()"
@@ -142,4 +147,4 @@ Here’s how we translated ‘Welcome’ text using a translate pipe.
     </option>
   </select>
 </span>
-`
+```
