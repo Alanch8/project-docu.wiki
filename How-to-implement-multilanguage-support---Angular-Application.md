@@ -10,7 +10,7 @@ We will also install ngx-translate/http-loader service for fetching translations
 
 3. CREATING TRANSLATION FILES Now we will create required translation files. For this blog, we are only going to provide support for English & Spanish language. For this purpose, create the i18n folder in the assets folder and create two language files, 1 for English and 1 for Spanish files.
 
-`{
+```{
     "title":"FC Barcelona - First Team",
     "subtitle":"FC Barcelona First Team",
     "goalkeepers":"Goalkeepers",
@@ -24,7 +24,7 @@ We will also install ngx-translate/http-loader service for fetching translations
     "season":"2022/2023 Season",
     "goals":"Barça Goals",
     "assists":"Barça Assists"
-}`
+}```
 
 `
 {
