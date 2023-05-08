@@ -1,15 +1,61 @@
 To install ngx-lottie, run the following command:
-<script src="https://gist.github.com/Alanch8/f0906f62f29ba1faa504ad0179e99e6a.js"></script>
+
+```bash
+npm i lottie-web ngx-lottie
+```
 
 First, import the LottieModule into the AppModule:
 
-<script src="https://gist.github.com/Alanch8/15aef002b166903c78679ed9522ce2c6.js"></script>
+```typescript
+import { NgModule } from '@angular/core';
+import { LottieModule } from 'ngx-lottie';
+import player from 'lottie-web';
+
+// Note we need a separate function as it's required
+// by the AOT compiler.
+export function playerFactory() {
+  return player;
+}
+
+@NgModule({
+  imports: [LottieModule.forRoot({ player: playerFactory })],
+})
+export class AppModule {}
+```
 
 errorview.component.ts
 
-<script src="https://gist.github.com/Alanch8/5372e0a56a805433790f0ab6d35384a8.js"></script>
+```typescript
+import { Component } from "@angular/core";
+import { AnimationOptions } from "ngx-lottie";
+
+@Component({
+  templateUrl: "./errorview.component.html",
+})
+export class ErrorviewComponent {
+  options: AnimationOptions = {
+    path: "/assets/animations/errorView.json",
+  };
+
+  styles: Partial<CSSStyleDeclaration> = {
+    maxWidth: "300px",
+    margin: "0 auto",
+    position: "abosolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    zIndex: "1",
+  };
+}
+```
 
 errorview.component.html
 
-<script src="https://gist.github.com/Alanch8/ff07767051c1afd012b0841af5426abb.js"></script>
+```html
+<a routerLink="/home">
+  <ng-lottie containerClass="error-view" [options]="options">
+    [styles]="styles"
+  </ng-lottie>
+</a>
+```
 
